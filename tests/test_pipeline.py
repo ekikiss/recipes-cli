@@ -1,15 +1,21 @@
-import unittest
+"""Тесты для класса CookingPipeline (Closure_3)."""
 from recipescli.pipeline import CookingPipeline
 from recipescli.factories import create_slicer, create_heater
 
-class TestPipeline(unittest.TestCase):
-    def test_process(self):
-        ops = [create_slicer(5.0), create_heater(180)]
-        p = CookingPipeline(ops)
-        self.assertEqual(p.process(["курица"]),
-                         ["курица_sliced_5.0mm_heated_180C"])
-        self.assertEqual(len(p), 2)
-        self.assertEqual(list(p), ops)
+def test_process_applies_operations(single_ingredient):
+    """process() применяет операции последовательно."""
+    pipeline = CookingPipeline([create_slicer(2.0), create_heater(180)])
+    result = pipeline.process(single_ingredient)
+    assert result == ["курица_sliced_2.0mm_heated_180C"]
 
-if __name__ == "__main__":
-    unittest.main()
+def test_len_returns_operations_count():
+    """__len__ возвращает количество операций."""
+    ops = [create_slicer(2.0), create_heater(180)]
+    pipeline = CookingPipeline(ops)
+    assert len(pipeline) == 2
+
+def test_iter_returns_operations():
+    """__iter__ позволяет итерироваться по операциям."""
+    ops = [create_slicer(2.0), create_heater(180)]
+    pipeline = CookingPipeline(ops)
+    assert list(pipeline) == ops
