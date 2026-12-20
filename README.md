@@ -160,3 +160,21 @@ python3 examples/profile_run.py | tee examples/profile_cprofile.txt
 python3 examples/profile_timeit.py | tee examples/profile_timeit.txt
 
 Результаты и рекомендации по оптимизации — в REPORT.md (раздел «Этап 3»).
+
+## 13. Тестирование
+
+Запуск всех тестов:
+
+    pytest tests/ -v
+
+Запуск конкретного файла:
+
+    pytest tests/test_factories.py -v
+
+## 14. Покрытие кода
+
+    python3 -m coverage run -m pytest tests/ -v
+    python3 -m coverage report
+    python3 -m coverage html
+
+Отчёт: REPORT_COVERAGE.md, HTML: htmlcov/index.html.
