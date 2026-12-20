@@ -30,6 +30,8 @@
 морковка
 
 ## 4. Структура проекта
+
+```
 recipes-cli/
 ├── .gitignore
 ├── LICENSE
@@ -37,34 +39,36 @@ recipes-cli/
 ├── requirements.txt
 ├── main.py
 ├── data/
-│ ├── input.txt
-│ ├── output.txt (в .gitignore)
-│ └── app.log (в .gitignore)
+│   ├── input.txt
+│   ├── output.txt        (в .gitignore)
+│   └── app.log           (в .gitignore)
 ├── examples/
-│ └── demo_usage.sh
+│   └── demo_usage.sh
 ├── src/
-│ └── recipescli/
-│ ├── init.py
-│ ├── factories/
-│ │ ├── init.py
-│ │ └── operations.py
-│ ├── decorators/
-│ │ ├── init.py
-│ │ └── wrappers.py
-│ ├── analyzers/
-│ │ ├── init.py
-│ │ └── recipe_analyzer.py
-│ └── pipeline/
-│ ├── init.py
-│ └── cooking_pipeline.py
+│   └── recipescli/
+│       ├── __init__.py
+│       ├── factories/
+│       │   ├── __init__.py
+│       │   └── operations.py
+│       ├── decorators/
+│       │   ├── __init__.py
+│       │   └── wrappers.py
+│       ├── analyzers/
+│       │   ├── __init__.py
+│       │   └── recipe_analyzer.py
+│       └── pipeline/
+│           ├── __init__.py
+│           └── cooking_pipeline.py
 └── tests/
-├── init.py
-├── conftest.py
-├── test_factories.py
-├── test_decorators.py
-├── test_analyzers.py
-├── test_pipeline.py
-└── test_edge_cases.py
+    ├── __init__.py
+    ├── conftest.py
+    ├── test_factories.py
+    ├── test_decorators.py
+    ├── test_analyzers.py
+    ├── test_pipeline.py
+    └── test_edge_cases.py
+```
+
 ## 5. Установка и требования
 
 - Python 3.11+
