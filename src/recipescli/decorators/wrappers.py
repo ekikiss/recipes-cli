@@ -6,7 +6,7 @@ logger = logging.getLogger("recipescli")
 
 def count_calls(func):
     """Считает количество вызовов функции."""
-    func
+    @wraps(func)
     def wrapper(*args, **kwargs):
         wrapper.call_count += 1
         return func(*args, **kwargs)
@@ -16,7 +16,7 @@ def count_calls(func):
 
 def log_calls(func):
     """Логирует вызов функции и результат через logger.debug."""
-    func
+    @wraps(func)
     def wrapper(*args, **kwargs):
         op_name = getattr(func, "name", func.__name__)
         logger.debug(f"Вызов {op_name} с args={args}, kwargs={kwargs}")
@@ -32,7 +32,7 @@ def retry(times=3):
         raise ValueError("times должно быть >= 1")
 
     def decorator(func):
-        func
+        @wraps(func)
         def wrapper(*args, **kwargs):
             last_error = None
             for attempt in range(1, times + 1):
